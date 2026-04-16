@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: robot_gc_cpp_description
+    relative_path: urdf/robot_gc_cpp.xacro
+  srdf:
+    relative_path: config/my_robot_gc.srdf
+  package_settings:
+    author_name: ekaterina
+    author_email: ekaterina_lar@todo.todo
+    generated_timestamp: 1775560796
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

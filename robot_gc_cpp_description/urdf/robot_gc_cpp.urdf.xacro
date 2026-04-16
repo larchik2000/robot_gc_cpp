@@ -1,0 +1,271 @@
+<?xml version='1.0'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot_gc">
+<!--<xacro:include filename="$(find my_robot_model)/urdf/materials.xacro">-->
+    <xacro:arg name="add_world" default="true"/>
+    <xacro:arg name="prefix" default=""/>
+    <xacro:arg name="base_link" default="base_link"/>
+
+    <xacro:if value="$(arg add_world)">
+        <link name="world"/>
+        <joint name="$(arg prefix)virtual_joint" type="fixed">
+            <parent link="world"/>
+            <child link="$(arg prefix)$(arg base_link)"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </joint>
+    </xacro:if>
+
+    <!--<xacro:property name='pi' value='3.1415926535897931'/>-->
+    <xacro:include filename="$(find robot_gc_cpp_description)/urdf/materials.xacro" />
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    <link name='base_link'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        </inertial>
+        <visual name='base_visual'>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <material name="blue"/> <!--inside visual tag -->
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/Base.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/Base.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        </collision>
+    </link>
+
+
+    <link name='link_1'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        </inertial>
+        <visual name='link_1_visual'>
+            <material name="orange"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_1.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0 0.0" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_1.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0 0.0" rpy="0 0 0"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="link_joint1">
+        <origin xyz="0.0 0.0 0.08" rpy="0 0 0"/>
+        <axis xyz="0.0 0.0 1.0"/>
+        <child link="link_1"/>
+        <parent link="base_link"/>
+    </joint>
+
+
+
+    <link name='link_2'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        </inertial>
+        <visual name='link_2_visual'>
+            <material name="pink"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_2.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.02 0.0" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_2.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.02 0.0" rpy="0 0 0"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="link_joint2">
+        <origin xyz="-0.150 0.0 0.160" rpy="0 0 0"/>
+        <axis xyz="0.0 1.0 0.0"/>
+        <child link="link_2"/>
+        <parent link="link_1"/>
+    </joint>
+
+
+
+    <link name='link_3'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        </inertial>
+        <visual name='link_3_visual'>
+            <material name="brown"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_3.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="${-pi*0} ${-pi*0} ${-pi}"/>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_3.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="${-pi*0} ${-pi*0} ${-pi}"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="link_joint3">
+        <origin xyz="-0.350 0.02 0.0" rpy="0 0 0"/>
+        <axis xyz="0.0 1.0 0.0"/>
+        <child link="link_3"/>
+        <parent link="link_2"/>
+    </joint>
+
+
+
+    <link name='link_4'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        </inertial>
+        <visual name='link_4_visual'>
+            <material name="orange"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_4.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 ${pi} 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_4.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 ${pi} 0"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="link_joint4">
+        <origin xyz="-0.364 ${-0.093880962103/2-0.01} 0.047556295114" rpy="0 0 0"/>
+        <axis xyz="0.0 1.0 0.0"/>
+        <child link="link_4"/>
+        <parent link="link_3"/>
+    </joint>
+
+
+    <link name='link_5'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        <!--инерцию с копипастила, реальную в компасе дома посмотреть надо-->
+        </inertial>
+        <visual name='link_5_visual'>
+            <material name="green"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_5.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 ${pi} 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/link_5.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 ${pi} 0"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="link_joint5">
+        <origin xyz="-0.1024 0.01 0" rpy="0 0 0"/>
+        <axis xyz="1.0 0.0 0.0"/>
+        <child link="link_5"/>
+        <parent link="link_4"/>
+    </joint>
+
+
+    <link name='f1'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        <!--инерцию с копипастила, реальную в компасе дома посмотреть надо-->
+        </inertial>
+        <visual name='f1_visual'>
+            <material name="blue"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/finger.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="${pi} ${pi} 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <!--<cylinder length="0.03" radius="0.043"/>-->
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/finger.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <!--<origin xyz="-0.0 0.0 0" rpy="0 ${pi/2} 0"/>-->
+            <origin xyz="0.0 0.0 0.0" rpy="${pi} ${pi} 0"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="f1_joint">
+        <origin xyz="-0.03289 0.04081 -0.009" rpy="0 0 0"/>
+        <axis xyz="0.0 0.0 1.0"/>
+        <child link="f1"/>
+        <parent link="link_5"/>
+    </joint>
+
+    <link name='f2'>
+        <inertial>
+            <origin xyz="0 0 0.0" rpy="0 0 0"/>
+            <mass value="0.33"/>
+            <inertia
+                ixx="0.000784" ixy="0.0" ixz="0.0"
+                iyy="0.000867" iyz="0.0"
+                izz="0.001598"/>
+        <!--инерцию с копипастила, реальную в компасе дома посмотреть надо-->
+        </inertial>
+        <visual name='f2_visual'>
+            <material name="blue"/>
+            <geometry>
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/finger.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0 ${pi} 0"/>
+        </visual>
+        <collision>
+            <geometry>
+                <!--<cylinder length="0.03" radius="0.043"/>-->
+                <mesh filename="file://$(find robot_gc_cpp_description)/meshes/finger.stl" scale = "0.001 0.001 0.001"/>
+            </geometry>
+            <!--<origin xyz="-0.0 0.0 0" rpy="0 ${pi/2} 0"/>-->
+            <origin xyz="0.0 0.0 0.0" rpy="0 ${pi} 0"/>
+        </collision>
+    </link>
+    <joint type="continuous" name="f2_joint">
+        <origin xyz="-0.03289 -0.04081 0.009" rpy="0 0 0"/>
+        <axis xyz="0.0 0.0 1.0"/>
+        <child link="f2"/>
+        <parent link="link_5"/>
+    </joint>
+
+
+</robot>
