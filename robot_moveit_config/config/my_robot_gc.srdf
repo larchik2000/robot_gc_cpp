@@ -47,6 +47,15 @@
     <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="base_link"/>
     <!--PASSIVE JOINT: Purpose: this element is used to mark joints that are not actuated-->
     <!--<passive_joint name="f2_joint"/>-->
+    
+    <!-- Только эти конкретные пары "схват-кубик" отключаем -->
+    <!-- <disable_collisions link1="gripper_left" link2="Cube" reason="Never"/>
+    <disable_collisions link1="gripper_right" link2="Cube" reason="Never"/>
+    <disable_collisions link1="f1" link2="Cube" reason="Never"/>
+    <disable_collisions link1="f2" link2="Cube" reason="Never"/>
+    <disable_collisions link1="link_5" link2="Cube" reason="Never"/> -->
+
+    <!-- Внутренние коллизии манипулятора остаются включёнными -->
     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
     <disable_collisions link1="base_link" link2="f1" reason="Never"/>
     <disable_collisions link1="base_link" link2="f2" reason="Never"/>

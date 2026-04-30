@@ -39,6 +39,8 @@ install (
 install(
   PROGRAMS
     scripts/camera_display.py
+    scripts/object.py
+    scripts/stereo_depth_node.py
   DESTINATION lib/${PROJECT_NAME}
 )
 # Install the .setup_assistant file
